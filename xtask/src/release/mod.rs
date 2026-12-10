@@ -1,8 +1,8 @@
 //! `cargo xtask gpui-fast-release [--verify]`: gpui-fast's release workspace from the fork's
-//! `tizen` branch (`bun script/prepare-release.ts --tag v0.1.19`), checked with `cargo check`.
+//! `tizen` branch (`bun script/prepare-release.ts --tag v0.1.22`), checked with `cargo check`.
 //! Without `--verify` its exact output is committed to the fork's local `tizen-release` branch
 //! through a git worktree; with `--verify` nothing is committed, and a Cargo config patching all
-//! ten `gpui-fast-*` crates with `path` entries into the release workspace is written to
+//! eleven `gpui-fast-*` crates with `path` entries into the release workspace is written to
 //! `artifacts-temp/gpui-fast-patch.toml` and proven with `cargo tree -i gpui-fast`. The same config
 //! patches the wgpu stack with the wgpu fork's `v30-tizen` checkout (`../wgpu`, design
 //! `d22-wgpu-fork`), proven with `cargo tree -i wgpu-hal`.
@@ -17,7 +17,7 @@
 use std::path::{Path, PathBuf};
 
 /// The release tag `tizen` is built on (design `d05-gpui-fast-pin`).
-pub const TAG: &str = "v0.1.19";
+pub const TAG: &str = "v0.1.22";
 /// The branch the release workspace is generated from, and the one it is committed to.
 pub const SOURCE_BRANCH: &str = "tizen";
 pub const RELEASE_BRANCH: &str = "tizen-release";
@@ -28,12 +28,13 @@ pub const PATCH_CONFIG: &str = "artifacts-temp/gpui-fast-patch.toml";
 /// The line the verification prints.
 pub const OK_LINE: &str = "gpui-fast patch ok";
 
-/// The ten crates of a gpui-fast release: (release-workspace directory, crates.io package).
-pub const CRATES: [(&str, &str); 10] = [
+/// The eleven crates of a gpui-fast release: (release-workspace directory, crates.io package).
+pub const CRATES: [(&str, &str); 11] = [
     ("scheduler", "gpui-fast-scheduler"),
     ("gpui_macros", "gpui-fast-macros"),
     ("gpui", "gpui-fast"),
     ("gpui_apple", "gpui-fast-apple"),
+    ("gpui_d3d11", "gpui-fast-d3d11"),
     ("gpui_wgpu", "gpui-fast-wgpu"),
     ("gpui_macos", "gpui-fast-macos"),
     ("gpui_linux", "gpui-fast-linux"),

@@ -18,6 +18,7 @@ pub const DESKTOP_CRATES: &[&str] = &[
     "gpui-fast-linux",
     "gpui-fast-macos",
     "gpui-fast-windows",
+    "gpui-fast-d3d11",
     "gpui-fast-web",
     "x11rb",
     "x11-dl",

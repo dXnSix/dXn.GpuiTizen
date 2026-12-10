@@ -180,10 +180,13 @@ pub fn launch(cx: &mut App) {
         window.focus(&list.focus_handle(cx), cx);
         list
     });
-    if let Err(err) = opened {
-        eprintln!("cannot open the list's window: {err:#}");
-        cx.quit();
-    }
+    cx.spawn(async move |cx| {
+        if let Err(err) = opened.await {
+            eprintln!("cannot open the list's window: {err:#}");
+            cx.update(|cx| cx.quit());
+        }
+    })
+    .detach();
 }
 
 /// Quits after `frames` frames have been drawn (for scripted runs).

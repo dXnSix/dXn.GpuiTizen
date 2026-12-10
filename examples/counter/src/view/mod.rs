@@ -145,10 +145,13 @@ pub fn launch(cx: &mut App) {
         window.focus(&counter.focus_handle(cx), cx);
         counter
     });
-    if let Err(err) = opened {
-        eprintln!("cannot open the counter's window: {err:#}");
-        cx.quit();
-    }
+    cx.spawn(async move |cx| {
+        if let Err(err) = opened.await {
+            eprintln!("cannot open the counter's window: {err:#}");
+            cx.update(|cx| cx.quit());
+        }
+    })
+    .detach();
 }
 
 /// Quits after `frames` frames have been drawn (for scripted runs).
