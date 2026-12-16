@@ -520,13 +520,17 @@ impl EglWindow {
             format: FORMAT,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         };
         // SAFETY: the default framebuffer of the current context, as wgpu's GL backend wraps it.
+        // Passing `cleared: true` preserves v30's `TextureClearMode::None` so partial redraws with
+        // `EGL_EXT_buffer_age > 0` keep preserved back-buffer pixels under `LoadOp::Load`.
         let target = unsafe {
             device.create_texture_from_hal::<wgpu::hal::api::Gles>(
                 wgpu::hal::gles::Texture::default_framebuffer(FORMAT),
                 &target_desc,
                 wgpu::wgt::TextureUses::UNINITIALIZED,
+                true,
             )
         };
         let view = target.create_view(&wgpu::TextureViewDescriptor::default());

@@ -19,7 +19,7 @@ diagnostic app, examples, and the small C# host that Tizen's app model requires.
 - **dXn.GpuiTizen** (this one): everything GPUI and wgpu on Tizen, nothing of NSH.
 - **[dXnSix/gpui-fast](https://github.com/dXnSix/gpui-fast)**: renderer changes (GL ES 3.0 devices, GL on request, the
   pipeline cache, partial redraws), one branch per change, merged on `tizen` and released as `tizen-release`.
-- **[dXnSix/wgpu](https://github.com/dXnSix/wgpu)**: EGL 1.4 fixes and GL program binaries on `v30-tizen`.
+- **[dXnSix/wgpu](https://github.com/dXnSix/wgpu)**: EGL 1.4 fixes and GL program binaries on `v31-tizen`.
 - **[dXnSix/nsh](https://github.com/dXnSix/nsh)**: the NSH part (`nsh-platform-tizen`, the `tizen` and `tizen-web`
   targets), which consumes this repository.
 
@@ -45,9 +45,9 @@ repository's secrets, and [docs/testing-on-tv.md](docs/testing-on-tv.md) running
 Remote Test Lab. Rootstraps and Samsung certificates are never committed.
 
 TV builds take gpui-fast and wgpu from the forks: `Cargo.toml`'s `[patch.crates-io]` takes all ten `gpui-fast-*`
-crates from `dXnSix/gpui-fast` at `tizen-release` and the wgpu stack from `dXnSix/wgpu` at `v30-tizen` (the lockfile
+crates from `dXnSix/gpui-fast` at `tizen-release` and the wgpu stack from `dXnSix/wgpu` at `v31-tizen` (the lockfile
 pins the commits). While changing the forks themselves, run `cargo xtask gpui-fast-release --verify` with
-`../gpui-fast` on `tizen` and `../wgpu` on `v30-tizen`: it writes `artifacts-temp/gpui-fast-patch.toml`, which
+`../gpui-fast` on `tizen` and `../wgpu` on `v31-tizen`: it writes `artifacts-temp/gpui-fast-patch.toml`, which
 overrides the git patch with those checkouts in every `cargo xtask cross` (and `scripts/lima-run.sh`) build until you
 delete it. `cargo xtask gpui-fast-release` without `--verify` commits a new `tizen-release` from `tizen`; push it and
 run `cargo update -p gpui-fast` to move the lockfile to it.
@@ -140,7 +140,7 @@ platform-owned EGL path, `egl_wayland`, under headless Weston). `grep` filters t
 
 The jobs build with `Cargo.toml`'s git patch, so both forks must be readable by the workflow. Without the committed
 patch (after gpui-fast and wgpu release the changes, or on a branch that drops it), each job that builds checks out
-`dXnSix/gpui-fast` at `tizen-release` and `dXnSix/wgpu` at `v30-tizen` under `artifacts-temp/forks/` and writes the
+`dXnSix/gpui-fast` at `tizen-release` and `dXnSix/wgpu` at `v31-tizen` under `artifacts-temp/forks/` and writes the
 patch config with `cargo xtask gpui-fast-release --from artifacts-temp/forks/gpui-fast --wgpu
 artifacts-temp/forks/wgpu` instead.
 

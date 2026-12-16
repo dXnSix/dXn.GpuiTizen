@@ -13,7 +13,7 @@ use anyhow::anyhow;
 use dxn_gpui_tizen_sys as sys;
 use futures::channel::oneshot;
 use gpui::{
-    Action, AnyWindowHandle, BackgroundExecutor, ClipboardItem, CursorStyle, DummyKeyboardMapper,
+    Action, AnyWindowHandle, ClipboardItem, CursorStyle, DummyKeyboardMapper,
     ForegroundExecutor, KeyDownEvent, KeyUpEvent, Keymap, Menu, MenuItem, PathPromptOptions,
     Platform, PlatformDisplay, PlatformInput, PlatformKeyboardLayout, PlatformKeyboardMapper,
     PlatformTextSystem, PlatformWindow, Result, Task, ThermalState, WindowAppearance, WindowParams,
@@ -373,7 +373,6 @@ impl PlatformKeyboardLayout for TizenKeyboardLayout {
 
 pub struct TizenPlatform {
     shared: Rc<Shared>,
-    background_executor: BackgroundExecutor,
     foreground_executor: ForegroundExecutor,
     text_system: Arc<dyn PlatformTextSystem>,
 }
@@ -427,7 +426,6 @@ impl TizenPlatform {
         });
         Self {
             shared,
-            background_executor: BackgroundExecutor::new(dispatcher.clone()),
             foreground_executor: ForegroundExecutor::new(dispatcher),
             text_system,
         }
@@ -448,10 +446,6 @@ impl Platform for TizenPlatform {
             os: gpui::OperatingSystem::Linux,
             target: gpui::PlatformTarget::Native,
         }
-    }
-
-    fn background_executor(&self) -> BackgroundExecutor {
-        self.background_executor.clone()
     }
 
     fn foreground_executor(&self) -> ForegroundExecutor {

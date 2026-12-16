@@ -22,7 +22,7 @@ libc = "0.2"
 libloading = "0.8"
 pollster = "0.4"
 raw-window-handle = "0.6"
-wgpu = { version = "30", default-features = false, features = ["gles", "wgsl", "std"] }
+wgpu = { version = "31", default-features = false, features = ["gles", "wgsl", "std"] }
 
 [lints]
 workspace = true

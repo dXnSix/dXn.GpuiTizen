@@ -164,6 +164,7 @@ impl Backend for WgpuBackend {
             experimental_features: wgpu::ExperimentalFeatures::disabled(),
             memory_hints: wgpu::MemoryHints::MemoryUsage,
             trace: wgpu::Trace::Off,
+            default_queue: wgpu::QueueDescriptor::default(),
         }))
         .map_err(|e| e.to_string())?;
         let uncaptured = Arc::clone(&self.uncaptured);
